@@ -51,7 +51,7 @@ router.get('/subforum/:id', async (req, res) => {
     try {
         const subforumId = parseInt(req.params.id);
         // 잘못된 sort/page 값은 기본값으로 대체 (이전에는 sort 가 잘못되면 500 오류)
-        const sortBy = ['created_at', 'last_comment_at'].includes(req.query.sort) ? req.query.sort : 'created_at'; // 기본값: 최신글 순
+        const sortBy = Object.prototype.hasOwnProperty.call(ForumService.POST_SORT_COLUMNS, req.query.sort) ? req.query.sort : 'created_at'; // 기본값: 최신글 순
         const page = Math.max(1, parseInt(req.query.page) || 1);
 
         // 서브포럼 정보 조회

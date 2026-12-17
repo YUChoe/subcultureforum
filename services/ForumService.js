@@ -221,7 +221,7 @@ class ForumService {
         }
 
         // 정렬 방식 검증
-        const validSortOptions = ['created_at', 'last_comment_at'];
+        const validSortOptions = Object.keys(ForumService.POST_SORT_COLUMNS);
         if (!validSortOptions.includes(sortBy)) {
             throw new Error('올바르지 않은 정렬 방식입니다.');
         }
@@ -234,7 +234,8 @@ class ForumService {
             const offset = (page - 1) * limit;
 
             // 정렬 컬럼 결정
-            const orderColumn = sortBy === 'last_comment_at' ? 'p.last_comment_at' : 'p.created_at';
+            // 화이트리스트에 있는 키만 SQL 에 들어간다 (사용자 입력을 그대로 쓰지 않음)
+            const orderColumn = ForumService.POST_SORT_COLUMNS[sortBy];
 
             // 게시글 목록 조회 (사용자 정보는 별도로 조회)
             const posts = await this.dbManager.allQuery(
@@ -251,7 +252,7 @@ class ForumService {
                     (SELECT COUNT(*) FROM comments c WHERE c.post_id = p.id) as comment_count
                  FROM posts p
                  WHERE p.category_id = ?
-                 ORDER BY ${orderColumn} DESC
+                 ORDER BY ${orderColumn} DESC, p.id DESC
                  LIMIT ? OFFSET ?`,
                 [subforumId, limit, offset]
             );
@@ -309,7 +310,7 @@ class ForumService {
                 },
                 sort_info: {
                     sort_by: sortBy,
-                    sort_label: sortBy === 'last_comment_at' ? '최신 댓글 순' : '최신 게시글 순'
+                    sort_label: ForumService.POST_SORT_LABELS[sortBy]
                 }
             };
         } catch (error) {
@@ -1827,5 +1828,19 @@ class ForumService {
         }
     }
 }
+
+// 게시글 목록 정렬 화이트리스트 (키: 쿼리스트링 sort 값, 값: ORDER BY 에 쓰는 컬럼/별칭)
+ForumService.POST_SORT_COLUMNS = {
+    created_at: 'p.created_at',
+    last_comment_at: 'p.last_comment_at',
+    view_count: 'p.view_count',
+    comment_count: 'comment_count'
+};
+ForumService.POST_SORT_LABELS = {
+    created_at: '최신 게시글 순',
+    last_comment_at: '최신 댓글 순',
+    view_count: '조회 많은 순',
+    comment_count: '댓글 많은 순'
+};
 
 module.exports = ForumService;
