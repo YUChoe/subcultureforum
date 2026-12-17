@@ -71,4 +71,13 @@ function formatFullDate(value) {
     return a.year + '-' + a.month + '-' + a.day + ' ' + a.hour + ':' + a.minute;
 }
 
-module.exports = { escapeHtml, jsAttr, jsString, formatListDate, formatFullDate };
+// 파일 크기 표시: 1KB 미만은 바이트, 이상은 KB/MB (Math.round(bytes / 1024) 로 하면 작은 파일이 0KB 로 보였다)
+function formatFileSize(bytes) {
+    const n = Number(bytes);
+    if (!isFinite(n) || n < 0) return '';
+    if (n < 1024) return n + 'B';
+    if (n < 1024 * 1024) return Math.round(n / 1024) + 'KB';
+    return (n / (1024 * 1024)).toFixed(1) + 'MB';
+}
+
+module.exports = { escapeHtml, jsAttr, jsString, formatListDate, formatFullDate, formatFileSize };

@@ -60,7 +60,7 @@
                                 >
                                 <div class="attachment-info">
                                     <small>${escapeHtml(attachment.original_filename)}</small>
-                                    <small>${Math.round(attachment.file_size / 1024)}KB</small>
+                                    <small>${formatFileSize(attachment.file_size)}</small>
                                 </div>
                             </div>
                         `).join('')}
