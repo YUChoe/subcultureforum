@@ -350,6 +350,7 @@ section.forum-controls {
 
 .post-author .username {
     display: block !important;
+    max-width: 100% !important;
     overflow: hidden !important;
     text-overflow: ellipsis !important;
     white-space: nowrap !important;

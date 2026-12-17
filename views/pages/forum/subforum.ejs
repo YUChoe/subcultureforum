@@ -73,14 +73,14 @@
                         ${posts.map(post => `
                             <article class="post-row ${post.is_recent ? 'recent' : ''}">
                                 <div class="post-title">
-                                    <a href="/forum/subforum/${subforum.id}/post/${post.id}" class="post-title-link">
+                                    <a href="/forum/subforum/${subforum.id}/post/${post.id}" class="post-title-link" title="${escapeHtml(post.title)}">
                                         ${escapeHtml(post.title)}
                                         ${post.has_recent_comments ? '<span class="badge">NEW</span>' : ''}
                                     </a>
                                 </div>
 
                                 <div class="post-author">
-                                    <span class="username">${escapeHtml(post.username)}</span>
+                                    <span class="username" title="${escapeHtml(post.username)}">${escapeHtml(post.username)}</span>
                                     ${post.role === 'super_admin' ? '<span class="role-badge admin">관리자</span>' : ''}
                                     ${post.role === 'moderator' ? '<span class="role-badge moderator">모더레이터</span>' : ''}
                                 </div>
