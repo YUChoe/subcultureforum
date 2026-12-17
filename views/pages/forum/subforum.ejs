@@ -1,7 +1,7 @@
 <%- include('../../layouts/main', {
     title: title,
     body: `
-        <main class="container">
+        <div class="container">
             <!-- 서브포럼 헤더 -->
             <header>
                 <nav aria-label="breadcrumb">
@@ -108,6 +108,6 @@
                     queryString: '&sort=' + sortInfo.sort_by
                 } : null
             })}
-        </main>
+        </div>
     `
 }) %>

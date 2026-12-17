@@ -77,13 +77,6 @@ nav button {
 /* ========================================
    메인 컨텐츠 영역
    ======================================== */
-main > main {
-    max-width: 1200px !important;
-    margin: 0 auto !important;
-    padding: 20px !important;
-    background: transparent !important;
-}
-
 /* ========================================
    브레드크럼
    ======================================== */
@@ -537,10 +530,6 @@ footer small {
    반응형
    ======================================== */
 @media (max-width: 768px) {
-    main > main {
-        padding: 10px !important;
-    }
-
     /* 상단 네비게이션이 두 줄로 깨지지 않도록 간격을 줄이고 줄바꿈을 막는다 */
     nav ul {
         padding: 8px 10px !important;
@@ -1214,10 +1203,9 @@ section article footer small {
     border-color: #333 !important;
     color: #444 !important;
 }
-/* 데스크톱: 레이아웃 main 안의 페이지 main 에 본문 폭 제한과 좌우 여백을 준다.
-   (위 main.container 무력화 규칙이 main > main 규칙보다 우선해 1200px 제한이 적용되지 않던 문제) */
+/* 데스크톱: 레이아웃 main 안의 페이지 컨테이너(div.container)에 본문 폭 제한과 좌우 여백을 준다.
+   (위 main.container 무력화 규칙이 있어 1200px 제한을 별도로 걸어야 한다. main 은 페이지당 하나만 둔다) */
 @media (min-width: 769px) {
-    main.container > main.container,
     main.container > div.container {
         max-width: 1200px !important;
         margin: 0 auto !important;
@@ -1507,4 +1495,26 @@ section article footer small {
     .markdown-content {
         font-size: 15px !important;
     }
+}
+
+/* "본문으로 건너뛰기" 링크: 평소에는 화면 밖에 두고 키보드 포커스를 받을 때만 보인다 */
+.skip-link {
+    position: absolute;
+    left: 8px;
+    top: -48px;
+    z-index: 1000;
+    padding: 8px 14px;
+    background: #4a90e2;
+    color: #fff !important;
+    border-radius: 3px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.skip-link:focus {
+    top: 8px;
+}
+
+#main-content:focus {
+    outline: none;
 }
