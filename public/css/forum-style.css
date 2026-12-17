@@ -1460,3 +1460,51 @@ section article footer small {
     color: #fff;
     border-color: #4a90e2;
 }
+
+/* ========================================
+   데스크톱(1024px 이상) 글자 크기: 13px → 14px 기준, 본문/목록 제목 15px, 보조 정보는 최소 12px
+   ======================================== */
+@media (min-width: 1024px) {
+    html,
+    body {
+        font-size: 14px !important;
+    }
+
+    nav a,
+    nav button,
+    nav[aria-label="breadcrumb"] li,
+    .subforum-header p,
+    .subforum-stats span,
+    .search-form input[type="text"],
+    .search-form button,
+    .search-container input,
+    .controls-left a,
+    .sort-tabs a {
+        font-size: 14px !important;
+    }
+
+    .pl-row {
+        font-size: 15px;
+    }
+
+    .pl-author,
+    .pl-author .username {
+        font-size: 14px;
+    }
+
+    .pl-title .badge,
+    .pl-author .role-badge,
+    .post-author .role-badge,
+    .post-stats,
+    .view-count,
+    .comment-count,
+    .post-date-small,
+    .post-author-small,
+    .recent-post-item .post-meta {
+        font-size: 12px !important;
+    }
+
+    .markdown-content {
+        font-size: 15px !important;
+    }
+}
