@@ -1518,3 +1518,71 @@ section article footer small {
 #main-content:focus {
     outline: none;
 }
+
+/* ========================================
+   글 작성/수정: 마크다운 미리보기 탭, 입력창 높이, 본문 이미지 삽입 버튼
+   ======================================== */
+.md-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 6px 0 0;
+}
+
+.md-toolbar .md-tab {
+    width: auto !important;
+    margin: 0 !important;
+    padding: 4px 12px !important;
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+    color: var(--pico-contrast) !important;
+    background: var(--pico-card-background-color) !important;
+    border: 1px solid var(--pico-muted-border-color) !important;
+    border-radius: 3px 3px 0 0 !important;
+    cursor: pointer;
+}
+
+.md-toolbar .md-tab.active {
+    color: #fff !important;
+    background: #4a90e2 !important;
+    border-color: #4a90e2 !important;
+}
+
+.md-toolbar .md-hint {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--pico-muted-color);
+}
+
+.md-preview {
+    max-width: none;
+    min-height: 300px;
+    padding: 12px 15px;
+    overflow: auto;
+    background: var(--pico-card-background-color);
+    border: 1px solid var(--pico-muted-border-color);
+    border-radius: 3px;
+}
+
+.md-preview img {
+    max-width: 100%;
+    height: auto;
+}
+
+.insert-existing-file {
+    width: auto;
+    margin: 0 4px 0 0;
+    padding: 2px 8px;
+    font-size: 12px;
+}
+
+@media (min-width: 1024px) {
+    textarea[data-md-preview] {
+        min-height: 420px;
+        resize: vertical;
+    }
+
+    .md-preview {
+        min-height: 420px;
+    }
+}

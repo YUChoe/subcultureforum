@@ -4,6 +4,7 @@ const ForumService = require('../services/ForumService');
 const { uploadFormFiles, handleUploadError } = require('../middleware/upload');
 const { createLimiter } = require('../middleware/rateLimit');
 const SEOService = require('../services/SEOService');
+const { renderMarkdown } = require('../utils/markdown');
 const router = express.Router();
 
 // 게시글 작성: 사용자 당 10분에 10개. 제한에 걸려도 입력한 내용이 사라지지 않도록 작성 폼을 다시 보여준다.
@@ -653,6 +654,25 @@ router.delete('/subforum/:subforumId/attachment/:attachmentId', async (req, res)
 });
 
 // 검색 페이지
+// 마크다운 미리보기: 게시글 본문과 같은 renderMarkdown(marked + DOMPurify) 결과를 돌려준다.
+// POST 이므로 전역 CSRF 검사와 로그인 검사(checkRoutePermission)를 거친다.
+const previewLimiter = createLimiter({
+    windowMs: 60 * 1000,
+    limit: 60,
+    message: '미리보기 요청이 너무 많습니다.'
+});
+
+router.post('/preview', previewLimiter, (req, res) => {
+    if (!req.user) {
+        return res.status(401).json({ error: '로그인이 필요합니다.' });
+    }
+    const content = req.body && typeof req.body.content === 'string' ? req.body.content : '';
+    if (content.length > 50000) {
+        return res.status(413).json({ error: '내용이 너무 깁니다. (최대 50000자)' });
+    }
+    res.json({ html: renderMarkdown(content) });
+});
+
 router.get('/search', async (req, res) => {
     try {
         const query = req.query.q || '';
