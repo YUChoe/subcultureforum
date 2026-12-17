@@ -1213,3 +1213,13 @@ section article footer small {
     border-color: #333 !important;
     color: #444 !important;
 }
+/* 데스크톱: 레이아웃 main 안의 페이지 main 에 본문 폭 제한과 좌우 여백을 준다.
+   (위 main.container 무력화 규칙이 main > main 규칙보다 우선해 1200px 제한이 적용되지 않던 문제) */
+@media (min-width: 769px) {
+    main.container > main.container {
+        max-width: 1200px !important;
+        margin: 0 auto !important;
+        padding: 20px !important;
+        background: transparent !important;
+    }
+}
