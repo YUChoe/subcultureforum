@@ -1247,3 +1247,216 @@ section article footer small {
     outline: 2px solid #4a90e2 !important;
     outline-offset: -2px !important;
 }
+
+/* ========================================
+   게시글 목록 (한 줄 행) / 정렬 탭
+   색상은 Pico 변수를 써서 라이트/다크 모두 같은 규칙으로 처리한다.
+   ======================================== */
+.sort-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.sort-tabs a {
+    display: inline-block;
+    padding: 6px 12px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--pico-color);
+    background: var(--pico-card-background-color);
+    border: 1px solid var(--pico-muted-border-color);
+    border-radius: 3px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.sort-tabs a:hover {
+    border-color: #4a90e2;
+    color: #4a90e2;
+}
+
+.sort-tabs a.active {
+    background: #4a90e2;
+    border-color: #4a90e2;
+    color: #fff;
+    font-weight: 600;
+}
+
+.post-list {
+    background: var(--pico-card-background-color);
+    border: 1px solid var(--pico-muted-border-color);
+}
+
+.pl-head,
+.pl-row {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr) 150px 64px 72px;
+    align-items: center;
+    column-gap: 12px;
+    padding: 0 14px;
+}
+
+.pl-head {
+    min-height: 34px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--pico-muted-color);
+    background: var(--pico-card-sectioning-background-color);
+    border-bottom: 1px solid var(--pico-muted-border-color);
+}
+
+.pl-row {
+    min-height: 38px;
+    font-size: 14px;
+    border-bottom: 1px solid var(--pico-muted-border-color);
+}
+
+.pl-row:last-child {
+    border-bottom: none;
+}
+
+.pl-row:hover {
+    background: var(--pico-card-sectioning-background-color);
+}
+
+.pl-row.recent {
+    box-shadow: inset 3px 0 0 var(--pico-primary);
+}
+
+.pl-num,
+.pl-views,
+.pl-date {
+    font-size: 12px;
+    color: var(--pico-muted-color);
+    text-align: center;
+    white-space: nowrap;
+}
+
+.pl-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+.pl-head .pl-title {
+    display: block;
+}
+
+.post-list a.pl-title-link {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: inherit !important;
+    text-decoration: none;
+}
+
+.post-list a.pl-title-link:visited {
+    color: var(--pico-muted-color) !important;
+}
+
+.post-list a.pl-title-link:hover {
+    color: #4a90e2 !important;
+    text-decoration: underline;
+}
+
+.pl-cmt {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: #e0662f;
+}
+
+.pl-title .badge {
+    flex-shrink: 0;
+    margin-left: 0;
+    padding: 0 6px;
+    font-size: 11px;
+    line-height: 1.6;
+    animation: none;
+}
+
+.pl-author {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    font-size: 13px;
+}
+
+.pl-author .username {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 400;
+    font-size: 13px;
+}
+
+.pl-author .role-badge {
+    flex-shrink: 0;
+    padding: 0 6px;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.pl-label {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .sort-tabs {
+        width: 100%;
+    }
+
+    .pl-head {
+        display: none;
+    }
+
+    .pl-row {
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        grid-template-areas:
+            "title title title"
+            "author views date";
+        row-gap: 4px;
+        padding: 10px 12px;
+    }
+
+    .pl-num {
+        display: none;
+    }
+
+    .pl-title {
+        grid-area: title;
+        align-items: flex-start;
+    }
+
+    .post-list a.pl-title-link {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .pl-author {
+        grid-area: author;
+    }
+
+    .pl-views {
+        grid-area: views;
+    }
+
+    .pl-date {
+        grid-area: date;
+    }
+
+    .pl-label {
+        display: inline;
+    }
+}
+
+.pagination .current {
+    background: #4a90e2;
+    color: #fff;
+    border-color: #4a90e2;
+}

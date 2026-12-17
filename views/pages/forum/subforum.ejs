@@ -46,59 +46,46 @@
                     }
                 </div>
 
-                <div class="controls-right">
-                    <label for="sort-select">정렬:</label>
-                    <select id="sort-select" onchange="changeSortOrder(this.value)">
-                        <option value="created_at" ${sortInfo.sort_by === 'created_at' ? 'selected' : ''}>
-                            최신 게시글 순
-                        </option>
-                        <option value="last_comment_at" ${sortInfo.sort_by === 'last_comment_at' ? 'selected' : ''}>
-                            최신 댓글 순
-                        </option>
-                    </select>
-                </div>
+                <nav class="sort-tabs" aria-label="정렬">
+                    ${[
+                        ['created_at', '최신순'],
+                        ['last_comment_at', '최신 댓글순'],
+                        ['view_count', '조회순'],
+                        ['comment_count', '댓글순']
+                    ].map(([key, label]) =>
+                        '<a href="?sort=' + key + '"' + (sortInfo.sort_by === key ? ' class="active" aria-current="true"' : '') + '>' + label + '</a>'
+                    ).join('')}
+                </nav>
             </section>
 
             <!-- 게시글 목록 -->
             <section class="posts-list">
                 ${posts.length > 0 ? `
-                    <div class="posts-table">
-                        <div class="posts-header">
-                            <div class="post-title">제목</div>
-                            <div class="post-author">작성자</div>
-                            <div class="post-stats">통계</div>
-                            <div class="post-date">날짜</div>
+                    <div class="post-list">
+                        <div class="pl-head" aria-hidden="true">
+                            <span class="pl-num">번호</span>
+                            <span class="pl-title">제목</span>
+                            <span class="pl-author">글쓴이</span>
+                            <span class="pl-views">조회</span>
+                            <span class="pl-date">날짜</span>
                         </div>
 
                         ${posts.map(post => `
-                            <article class="post-row ${post.is_recent ? 'recent' : ''}">
-                                <div class="post-title">
-                                    <a href="/forum/subforum/${subforum.id}/post/${post.id}" class="post-title-link" title="${escapeHtml(post.title)}">
-                                        ${escapeHtml(post.title)}
-                                        ${post.has_recent_comments ? '<span class="badge">NEW</span>' : ''}
-                                    </a>
-                                </div>
-
-                                <div class="post-author">
+                            <div class="pl-row${post.is_recent ? ' recent' : ''}">
+                                <span class="pl-num">${post.id}</span>
+                                <span class="pl-title">
+                                    <a href="/forum/subforum/${subforum.id}/post/${post.id}" class="pl-title-link" title="${escapeHtml(post.title)}">${escapeHtml(post.title)}</a>
+                                    ${post.comment_count > 0 ? '<span class="pl-cmt" title="댓글 ' + post.comment_count + '개">[' + post.comment_count + ']</span>' : ''}
+                                    ${post.has_recent_comments ? '<span class="badge">NEW</span>' : ''}
+                                </span>
+                                <span class="pl-author">
                                     <span class="username" title="${escapeHtml(post.username)}">${escapeHtml(post.username)}</span>
                                     ${post.role === 'super_admin' ? '<span class="role-badge admin">관리자</span>' : ''}
-                                    ${post.role === 'moderator' ? '<span class="role-badge moderator">모더레이터</span>' : ''}
-                                </div>
-
-                                <div class="post-stats">
-                                    <span class="views">조회 ${post.view_count}</span>
-                                    <span class="comments">댓글 ${post.comment_count}</span>
-                                </div>
-
-                                <div class="post-date">
-                                    <time datetime="${escapeHtml(post.created_at)}">
-                                        ${new Date(post.created_at).toLocaleDateString('ko-KR')}
-                                    </time>
-                                    ${post.last_comment_at && post.last_comment_at !== post.created_at ?
-                                        '<br><small>댓글: ' + new Date(post.last_comment_at).toLocaleDateString('ko-KR') + '</small>' : ''
-                                    }
-                                </div>
-                            </article>
+                                    ${post.role === 'moderator' ? '<span class="role-badge moderator">모더</span>' : ''}
+                                </span>
+                                <span class="pl-views"><span class="pl-label">조회 </span>${post.view_count}</span>
+                                <time class="pl-date" datetime="${escapeHtml(post.created_at)}" title="${escapeHtml(formatFullDate(post.created_at))}">${formatListDate(post.created_at)}</time>
+                            </div>
                         `).join('')}
                     </div>
                 ` : `
@@ -113,34 +100,14 @@
             </section>
 
             <!-- 페이지네이션 -->
-            ${pagination && pagination.total_pages > 1 ? `
-                <nav class="pagination" aria-label="페이지 네비게이션">
-                    ${pagination.has_prev ?
-                        '<a href="?page=' + (pagination.current_page - 1) + '&sort=' + sortInfo.sort_by + '" rel="prev">이전</a>' :
-                        '<span class="disabled">이전</span>'
-                    }
-
-                    <span class="page-info">
-                        ${pagination.current_page} / ${pagination.total_pages} 페이지
-                        (총 ${pagination.total_count}개 게시글)
-                    </span>
-
-                    ${pagination.has_next ?
-                        '<a href="?page=' + (pagination.current_page + 1) + '&sort=' + sortInfo.sort_by + '" rel="next">다음</a>' :
-                        '<span class="disabled">다음</span>'
-                    }
-                </nav>
-            ` : ''}
+            ${include('../../partials/pagination', {
+                pagination: pagination ? {
+                    currentPage: pagination.current_page,
+                    totalPages: pagination.total_pages,
+                    baseUrl: '/forum/subforum/' + subforum.id,
+                    queryString: '&sort=' + sortInfo.sort_by
+                } : null
+            })}
         </main>
-
-
-        <script>
-            function changeSortOrder(sortBy) {
-                const url = new URL(window.location);
-                url.searchParams.set('sort', sortBy);
-                url.searchParams.set('page', '1'); // 정렬 변경 시 첫 페이지로
-                window.location.href = url.toString();
-            }
-        </script>
     `
 }) %>
