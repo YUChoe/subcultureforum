@@ -8,7 +8,7 @@
             </header>
 
             <!-- 사이트 통계 -->
-            <section class="stats-grid">
+            <section class="dash-stats">
                 <div class="stat-card">
                     <div class="stat-icon">👥</div>
                     <div class="stat-content">
@@ -115,11 +115,28 @@
                 margin-bottom: 2rem;
             }
 
-            .stats-grid {
+            /* forum-style.css 의 .stats-grid(홈 화면용, 3열/폭 500px 고정)와 충돌하지 않도록 전용 클래스를 쓴다 */
+            .dash-stats {
                 display: grid;
-                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
                 gap: 1rem;
                 margin-bottom: 2rem;
+            }
+
+            .dash-stats .stat-content p {
+                white-space: nowrap;
+            }
+
+            @media (max-width: 768px) {
+                .dash-stats {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+
+                .dash-stats .stat-card {
+                    flex-direction: column;
+                    text-align: center;
+                    padding: 1rem;
+                }
             }
 
             .stat-card {
