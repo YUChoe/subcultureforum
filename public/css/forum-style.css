@@ -1239,3 +1239,11 @@ section article footer small {
         line-height: 1.7 !important;
     }
 }
+
+/* 키보드 포커스: 검색 입력창과 정렬 select 는 outline: none 때문에 포커스 위치가 보이지 않았다 */
+.search-form input:focus-visible,
+.search-container input:focus-visible,
+.controls-right select:focus-visible {
+    outline: 2px solid #4a90e2 !important;
+    outline-offset: -2px !important;
+}
