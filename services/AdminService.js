@@ -146,8 +146,7 @@ class AdminService {
                 throw new Error('수정할 데이터가 없습니다.');
             }
 
-            // 업데이트 실행
-            setParts.push('updated_at = CURRENT_TIMESTAMP');
+            // categories 테이블에는 updated_at 컬럼이 없다(스키마/DatabaseManager 모두). 마이그레이션 없이 동작하도록 갱신하지 않는다.
             params.push(categoryId);
 
             await this.dbManager.runQuery(
@@ -271,7 +270,7 @@ class AdminService {
             const whereClause = includeInactive ? '' : 'WHERE is_active = 1';
             const categories = await this.dbManager.allQuery(
                 configDB,
-                `SELECT id, name, description, display_order, is_active, created_at, updated_at
+                `SELECT id, name, description, display_order, is_active, created_at
                  FROM categories
                  ${whereClause}
                  ORDER BY display_order ASC, created_at ASC`
@@ -343,7 +342,7 @@ class AdminService {
 
             // 트랜잭션으로 처리
             const queries = orderData.map(item => ({
-                sql: 'UPDATE categories SET display_order = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?',
+                sql: 'UPDATE categories SET display_order = ? WHERE id = ?',
                 params: [item.displayOrder, item.id]
             }));
 
