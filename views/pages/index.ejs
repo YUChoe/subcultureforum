@@ -1,7 +1,7 @@
 <%- include('../layouts/main', {
     title: title,
     body: `
-        <main class="container">
+        <div class="container">
             <!-- 메인 헤더 -->
             <header class="hero">
                 <hgroup>
@@ -58,7 +58,7 @@
                             <article class="forum-category">
                                 <header>
                                     <h3>
-                                        <a href="/forum/subforum/${category.id}" class="category-link">
+                                        <a href="/forum/subforum/${category.id}" class="category-link" title="${escapeHtml(category.name)}">
                                             ${escapeHtml(category.name)}
                                         </a>
                                     </h3>
@@ -129,6 +129,6 @@
             ` : ''}
 
 
-        </main>
+        </div>
     `
 }) %>

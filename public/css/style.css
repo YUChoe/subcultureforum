@@ -44,14 +44,6 @@ nav ul li details summary {
 }
 
 /* 게시글 목록 스타일 */
-.post-list-item {
-    border-bottom: 1px solid var(--pico-muted-border-color);
-    padding: 1rem 0;
-}
-
-.post-list-item:last-child {
-    border-bottom: none;
-}
 
 .post-meta {
     color: var(--pico-muted-color);
@@ -153,13 +145,6 @@ nav ul li details summary {
     .sort-options a {
         display: block;
         margin: 0.5rem 0;
-    }
-}
-
-/* 다크 모드 지원 */
-@media (prefers-color-scheme: dark) {
-    .post-list-item {
-        border-bottom-color: var(--pico-muted-border-color);
     }
 }
 
@@ -339,48 +324,6 @@ nav button[title="다크모드 토글"]:hover {
 }
 
 /* 게시글 카드 개선 */
-.post-list-item {
-    background: var(--pico-card-background-color);
-    border: 1px solid var(--pico-card-border-color);
-    border-radius: var(--pico-border-radius);
-    padding: 1.5rem;
-    margin-bottom: 1rem;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.post-list-item:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-}
-
-.post-list-item header h4 {
-    margin: 0 0 0.5rem 0;
-}
-
-.post-list-item header h4 a {
-    text-decoration: none;
-    color: var(--pico-primary);
-}
-
-.post-list-item header h4 a:hover {
-    text-decoration: underline;
-}
-
-.post-preview button {
-    background: none;
-    border: 1px solid var(--pico-primary);
-    color: var(--pico-primary);
-    padding: 0.25rem 0.5rem;
-    font-size: 0.8rem; /* 12.8px */
-    border-radius: var(--pico-border-radius);
-    cursor: pointer;
-    margin-left: 0.5rem;
-}
-
-.post-preview button:hover {
-    background: var(--pico-primary);
-    color: var(--pico-primary-inverse);
-}
 
 /* 정렬 옵션 개선 */
 .sort-options {
@@ -1556,99 +1499,10 @@ select:focus {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
-.controls-right {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-}
-
-.controls-right label {
-    font-weight: 600;
-    color: var(--pico-color);
-}
-
-.controls-right select {
-    margin: 0;
-    min-width: 180px;
-    padding: 0.5rem 0.75rem;
-    border-radius: 0.5rem;
-    border: 2px solid var(--pico-muted-border-color);
-    background: var(--pico-background-color);
-    font-weight: 500;
-}
-
 /* 게시글 테이블 */
-.posts-table {
-    background: var(--pico-card-background-color);
-    border-radius: 0.75rem;
-    overflow: hidden;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    border: 1px solid var(--pico-muted-border-color);
-}
-
-.posts-header {
-    display: grid;
-    grid-template-columns: 2fr 150px 120px 140px;
-    gap: 1.5rem;
-    padding: 1.5rem;
-    background: linear-gradient(135deg, var(--pico-primary), var(--pico-secondary));
-    color: white;
-    font-weight: 600;
-    font-size: 1rem;
-}
-
-.post-row {
-    display: grid;
-    grid-template-columns: 2fr 150px 120px 140px;
-    gap: 1.5rem;
-    padding: 1.5rem;
-    border-bottom: 1px solid var(--pico-muted-border-color);
-    transition: all 0.2s;
-    position: relative;
-}
-
-.post-row:hover {
-    background: var(--pico-background-color);
-    transform: translateX(4px);
-}
-
-.post-row:last-child {
-    border-bottom: none;
-}
-
-.post-row.recent {
-    border-left: 4px solid var(--pico-primary);
-    background: linear-gradient(90deg, rgba(var(--pico-primary-rgb), 0.05), transparent);
-}
 
 .post-title {
     min-width: 0;
-}
-
-.post-title-link {
-    text-decoration: none;
-    color: var(--pico-color);
-    transition: color 0.2s;
-    display: block;
-    font-size: 0.875rem;
-    font-weight: bold;
-    line-height: 1.4;
-    margin: 0 0 0.5rem 0;
-}
-
-.post-title-link:hover {
-    color: var(--pico-primary);
-}
-
-.post-preview {
-    margin: 0;
-    font-size: 0.9rem;
-    color: var(--pico-muted-color);
-    line-height: 1.4;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
 }
 
 .badge {
@@ -1763,20 +1617,6 @@ select:focus {
         align-items: stretch;
     }
 
-    .controls-right {
-        justify-content: center;
-    }
-
-    .posts-header {
-        display: none;
-    }
-
-    .post-row {
-        grid-template-columns: 1fr;
-        gap: 1rem;
-        padding: 1.5rem;
-    }
-
     .post-author,
     .post-stats,
     .post-date {
@@ -1800,10 +1640,6 @@ select:focus {
 /* 다크 모드 - 서브포럼 */
 @media (prefers-color-scheme: dark) {
     .subforum-header {
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-    }
-
-    .posts-table {
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
     }
 

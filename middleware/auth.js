@@ -429,6 +429,19 @@ const checkRoutePermission = (req, res, next) => {
     }
 
     // 기본적으로 로그인 필요
+    // 로그인이 필요한 GET 화면은 아래 패턴으로 명시한다.
+    // 그 외의 알 수 없는 GET 주소는 로그인 페이지로 보내지 않고 다음 핸들러로 넘겨 404 가 나오게 한다.
+    // (GET 이 아닌 요청은 기존처럼 로그인을 요구한다)
+    const loginRequiredPatterns = [
+        /^\/forum\/subforum\/\d+\/post\/new$/,
+        /^\/forum\/subforum\/\d+\/post\/\d+\/(edit|delete|comment)$/,
+        /^\/forum\/subforum\/\d+\/comment\/(new|\d+)(\/.*)?$/
+    ];
+    const isReadRequest = req.method === 'GET' || req.method === 'HEAD';
+    if (isReadRequest && !loginRequiredPatterns.some(pattern => pattern.test(path))) {
+        return next();
+    }
+
     return requireLogin(req, res, next);
 };
 

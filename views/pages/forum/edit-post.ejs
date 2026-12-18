@@ -1,7 +1,7 @@
 <%- include('../../layouts/main', {
     title: title,
     body: `
-        <main class="container">
+        <div class="container">
             <nav aria-label="breadcrumb">
                 <ol>
                     <li><a href="/">홈</a></li>
@@ -46,6 +46,7 @@
                             <textarea
                                 id="content"
                                 name="content"
+                                data-md-preview
                                 placeholder="게시글 내용을 입력하세요"
                                 rows="15"
                                 maxlength="50000"
@@ -68,7 +69,8 @@
                                     >
                                     <div class="attachment-info">
                                         <small>${escapeHtml(attachment.original_filename)}</small>
-                                        <small>${Math.round(attachment.file_size / 1024)}KB</small>
+                                        <small>${formatFileSize(attachment.file_size)}</small>
+                                        <button type="button" class="insert-existing-file" data-target="content" data-insert-md="${escapeHtml('![' + String(attachment.original_filename).replace(/[^0-9A-Za-z가-힣._ -]/g, '') + '](/forum/subforum/' + subforum.id + '/attachment/' + attachment.id + ')')}">본문에 삽입</button>
                                         <button type="button" class="remove-existing-file" onclick="removeExistingFile(${attachment.id})">삭제</button>
                                     </div>
                                 </div>
@@ -101,7 +103,7 @@
                     </div>
                 </form>
             </article>
-        </main>
+        </div>
 
         <style>
         .alert {

@@ -1,7 +1,7 @@
 <%- include('../../layouts/main', {
     title: title,
     body: `
-        <main class="container">
+        <div class="container">
             <header>
                 <nav aria-label="breadcrumb">
                     <ol>
@@ -91,7 +91,7 @@
                 <a href="/admin" role="button" class="secondary">관리자 대시보드로 돌아가기</a>
                 <a href="/admin/users" role="button" class="outline" style="margin-left: 1rem;">사용자 관리로 돌아가기</a>
             </div>
-        </main>
+        </div>
 
         <script>
             async function unbanUser(userId, username) {

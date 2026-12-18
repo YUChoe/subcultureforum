@@ -77,13 +77,6 @@ nav button {
 /* ========================================
    메인 컨텐츠 영역
    ======================================== */
-main > main {
-    max-width: 1200px !important;
-    margin: 0 auto !important;
-    padding: 20px !important;
-    background: transparent !important;
-}
-
 /* ========================================
    브레드크럼
    ======================================== */
@@ -269,33 +262,6 @@ section.forum-controls {
     background: #999 !important;
 }
 
-.controls-right {
-    display: flex !important;
-    align-items: center !important;
-    gap: 8px !important;
-}
-
-.controls-right label {
-    font-size: 13px !important;
-    color: #333 !important;
-    margin: 0 !important;
-    white-space: nowrap !important;
-    flex-shrink: 0 !important;
-}
-
-.controls-right select {
-    min-width: 0 !important;
-    max-width: 100% !important;
-    border: 1px solid #e0e0e0 !important;
-    background: #fff !important;
-    padding: 6px 10px !important;
-    font-size: 13px !important;
-    color: #333 !important;
-    border-radius: 3px !important;
-    outline: none !important;
-    cursor: pointer !important;
-}
-
 /* ========================================
    게시글 목록 테이블
    ======================================== */
@@ -305,37 +271,8 @@ section.forum-controls {
     padding: 0 !important;
 }
 
-.posts-table {
-    background: #fff !important;
-    border: 1px solid #e0e0e0 !important;
-    border-radius: 0 !important;
-}
-
 /* 헤더와 행은 동일한 4열(제목/작성자/통계/날짜) 그리드를 공유한다.
    minmax(0, 1fr): 긴 제목/URL이 열을 밀어내지 않도록 최소폭을 0으로 허용 */
-.posts-header,
-.post-row {
-    grid-template-columns: minmax(0, 1fr) 110px 90px 100px !important;
-    gap: 12px !important;
-    padding: 0 15px !important;
-}
-
-.posts-header {
-    padding-top: 12px !important;
-    padding-bottom: 12px !important;
-    font-size: 13px !important;
-}
-
-.posts-table .post-row > div {
-    min-width: 0 !important;
-}
-
-.posts-header > div {
-    color: #fff !important;
-    font-size: 13px !important;
-    font-weight: 600 !important;
-    text-align: left !important;
-}
 
 .post-author {
     align-items: flex-start !important;
@@ -370,83 +307,6 @@ section.forum-controls {
 .post-date {
     font-size: 12px !important;
     text-align: left !important;
-}
-
-.post-row {
-    display: grid !important;
-    min-height: 50px !important;
-    padding-top: 6px !important;
-    padding-bottom: 6px !important;
-    border-bottom: 1px solid #f0f0f0 !important;
-    background: #fff !important;
-    transition: background-color 0.2s !important;
-    align-items: center !important;
-    margin-bottom: 6px !important;
-}
-
-.post-row:hover {
-    background: #fafafa !important;
-    transform: none !important;
-}
-
-.post-row:last-child {
-    border-bottom: none !important;
-}
-
-.post-main {
-    min-width: 0 !important;
-    flex: 1 !important;
-}
-
-.post-title-row {
-    display: flex !important;
-    align-items: center !important;
-    gap: 8px !important;
-}
-
-.post-title-link {
-    font-size: 13px !important;
-    font-weight: 700 !important;
-    color: #686868 !important;
-    text-decoration: none !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-    flex-shrink: 1 !important;
-}
-
-.post-title-link:hover {
-    color: #4a90e2 !important;
-}
-
-.post-meta-inline {
-    display: flex !important;
-    gap: 4px !important;
-    flex-shrink: 0 !important;
-}
-
-.comment-count,
-.view-count {
-    font-size: 11px !important;
-    color: #999 !important;
-}
-
-.post-info {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: flex-end !important;
-    gap: 2px !important;
-    text-align: right !important;
-}
-
-.post-date-small {
-    font-size: 11px !important;
-    color: #686868 !important;
-}
-
-.post-author-small {
-    font-size: 11px !important;
-    color: #999 !important;
 }
 
 /* ========================================
@@ -537,10 +397,6 @@ footer small {
    반응형
    ======================================== */
 @media (max-width: 768px) {
-    main > main {
-        padding: 10px !important;
-    }
-
     /* 상단 네비게이션이 두 줄로 깨지지 않도록 간격을 줄이고 줄바꿈을 막는다 */
     nav ul {
         padding: 8px 10px !important;
@@ -553,18 +409,7 @@ footer small {
         white-space: nowrap !important;
     }
 
-    .posts-header {
-        display: none !important;
-    }
-
-    .post-row {
-        grid-template-columns: 1fr !important;
-        gap: 8px !important;
-        padding: 12px !important;
-    }
-
-    .post-title a,
-    .post-title-link {
+    .post-title a {
         font-size: 14px !important;
     }
 
@@ -582,15 +427,6 @@ footer small {
         gap: 10px !important;
     }
 
-    .controls-right {
-        width: 100% !important;
-    }
-
-    .controls-right select {
-        flex: 1 !important;
-        width: auto !important;
-    }
-
     .controls-left {
         width: 100% !important;
     }
@@ -604,7 +440,7 @@ footer small {
 /* ========================================
    다크모드
    ======================================== */
-[data-theme="dark"] html,
+html[data-theme="dark"],
 [data-theme="dark"] body {
     background: #1a1a1a !important;
     color: #e0e0e0 !important;
@@ -613,47 +449,14 @@ footer small {
 [data-theme="dark"] nav,
 [data-theme="dark"] .subforum-header,
 [data-theme="dark"] .forum-controls,
-[data-theme="dark"] .posts-table,
 [data-theme="dark"] .empty-state,
 [data-theme="dark"] footer {
     background: #2a2a2a !important;
     border-color: #333 !important;
 }
 
-[data-theme="dark"] .posts-header {
-    background: #333 !important;
-    border-bottom: 1px solid #444 !important;
-}
-
-[data-theme="dark"] .post-row {
-    background: #2a2a2a !important;
-    border-bottom-color: #333 !important;
-}
-
-[data-theme="dark"] .post-row:hover {
-    background: #333 !important;
-}
-
-[data-theme="dark"] .post-title-link {
-    color: #e0e0e0 !important;
-}
-
-[data-theme="dark"] .post-date-small {
-    color: #999 !important;
-}
-
-[data-theme="dark"] .post-author-small {
-    color: #666 !important;
-}
-
-[data-theme="dark"] .comment-count,
-[data-theme="dark"] .view-count {
-    color: #666 !important;
-}
-
 [data-theme="dark"] .subforum-header h1,
-[data-theme="dark"] nav a,
-[data-theme="dark"] .controls-right label {
+[data-theme="dark"] nav a {
     color: #e0e0e0 !important;
 }
 
@@ -664,7 +467,6 @@ footer small {
 }
 
 [data-theme="dark"] .search-form fieldset,
-[data-theme="dark"] .controls-right select,
 [data-theme="dark"] .pagination a,
 [data-theme="dark"] .pagination span {
     background: #2a2a2a !important;
@@ -1109,7 +911,6 @@ section article footer small {
     }
 }
 
-
 .recent-posts-list {
     display: flex !important;
     flex-direction: column !important;
@@ -1214,10 +1015,9 @@ section article footer small {
     border-color: #333 !important;
     color: #444 !important;
 }
-/* 데스크톱: 레이아웃 main 안의 페이지 main 에 본문 폭 제한과 좌우 여백을 준다.
-   (위 main.container 무력화 규칙이 main > main 규칙보다 우선해 1200px 제한이 적용되지 않던 문제) */
+/* 데스크톱: 레이아웃 main 안의 페이지 컨테이너(div.container)에 본문 폭 제한과 좌우 여백을 준다.
+   (위 main.container 무력화 규칙이 있어 1200px 제한을 별도로 걸어야 한다. main 은 페이지당 하나만 둔다) */
 @media (min-width: 769px) {
-    main.container > main.container,
     main.container > div.container {
         max-width: 1200px !important;
         margin: 0 auto !important;
@@ -1242,8 +1042,382 @@ section article footer small {
 
 /* 키보드 포커스: 검색 입력창과 정렬 select 는 outline: none 때문에 포커스 위치가 보이지 않았다 */
 .search-form input:focus-visible,
-.search-container input:focus-visible,
-.controls-right select:focus-visible {
+.search-container input:focus-visible {
     outline: 2px solid #4a90e2 !important;
     outline-offset: -2px !important;
+}
+
+/* ========================================
+   게시글 목록 (한 줄 행) / 정렬 탭
+   색상은 Pico 변수를 써서 라이트/다크 모두 같은 규칙으로 처리한다.
+   ======================================== */
+.sort-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.sort-tabs a {
+    display: inline-block;
+    padding: 6px 12px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--pico-color);
+    background: var(--pico-card-background-color);
+    border: 1px solid var(--pico-muted-border-color);
+    border-radius: 3px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.sort-tabs a:hover {
+    border-color: #4a90e2;
+    color: #4a90e2;
+}
+
+.sort-tabs a.active {
+    background: #4a90e2;
+    border-color: #4a90e2;
+    color: #fff;
+    font-weight: 600;
+}
+
+.post-list {
+    background: var(--pico-card-background-color);
+    border: 1px solid var(--pico-muted-border-color);
+}
+
+.pl-head,
+.pl-row {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr) 150px 64px 72px;
+    align-items: center;
+    column-gap: 12px;
+    padding: 0 14px;
+}
+
+.pl-head {
+    min-height: 34px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--pico-muted-color);
+    background: var(--pico-card-sectioning-background-color);
+    border-bottom: 1px solid var(--pico-muted-border-color);
+}
+
+.pl-row {
+    min-height: 38px;
+    font-size: 14px;
+    border-bottom: 1px solid var(--pico-muted-border-color);
+}
+
+.pl-row:last-child {
+    border-bottom: none;
+}
+
+.pl-row:hover {
+    background: var(--pico-card-sectioning-background-color);
+}
+
+.pl-row.recent {
+    box-shadow: inset 3px 0 0 var(--pico-primary);
+}
+
+.pl-num,
+.pl-views,
+.pl-date {
+    font-size: 12px;
+    color: var(--pico-muted-color);
+    text-align: center;
+    white-space: nowrap;
+}
+
+.pl-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+.pl-head .pl-title {
+    display: block;
+}
+
+.post-list a.pl-title-link {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: inherit !important;
+    text-decoration: none;
+}
+
+.post-list a.pl-title-link:visited {
+    color: var(--pico-muted-color) !important;
+}
+
+.post-list a.pl-title-link:hover {
+    color: #4a90e2 !important;
+    text-decoration: underline;
+}
+
+.pl-cmt {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: #e0662f;
+}
+
+.pl-title .badge {
+    flex-shrink: 0;
+    margin-left: 0;
+    padding: 0 6px;
+    font-size: 11px;
+    line-height: 1.6;
+    animation: none;
+}
+
+.pl-author {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    font-size: 13px;
+}
+
+.pl-author .username {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 400;
+    font-size: 13px;
+}
+
+.pl-author .role-badge {
+    flex-shrink: 0;
+    padding: 0 6px;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.pl-label {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .sort-tabs {
+        width: 100%;
+    }
+
+    .pl-head {
+        display: none;
+    }
+
+    .pl-row {
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        grid-template-areas:
+            "title title title"
+            "author views date";
+        row-gap: 4px;
+        padding: 10px 12px;
+    }
+
+    .pl-num {
+        display: none;
+    }
+
+    .pl-title {
+        grid-area: title;
+        align-items: flex-start;
+    }
+
+    .post-list a.pl-title-link {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .pl-author {
+        grid-area: author;
+    }
+
+    .pl-views {
+        grid-area: views;
+    }
+
+    .pl-date {
+        grid-area: date;
+    }
+
+    .pl-label {
+        display: inline;
+    }
+}
+
+.pagination .current {
+    background: #4a90e2;
+    color: #fff;
+    border-color: #4a90e2;
+}
+
+/* ========================================
+   데스크톱(1024px 이상) 글자 크기: 13px → 14px 기준, 본문/목록 제목 15px, 보조 정보는 최소 12px
+   ======================================== */
+@media (min-width: 1024px) {
+    html,
+    body {
+        font-size: 14px !important;
+    }
+
+    nav a,
+    nav button,
+    nav[aria-label="breadcrumb"] li,
+    .subforum-header p,
+    .subforum-stats span,
+    .search-form input[type="text"],
+    .search-form button,
+    .search-container input,
+    .controls-left a,
+    .sort-tabs a {
+        font-size: 14px !important;
+    }
+
+    .pl-row {
+        font-size: 15px;
+    }
+
+    .pl-author,
+    .pl-author .username {
+        font-size: 14px;
+    }
+
+    .pl-title .badge,
+.pl-author .role-badge,
+.post-author .role-badge,
+.post-stats,
+.recent-post-item .post-meta {
+        font-size: 12px !important;
+    }
+
+    .markdown-content {
+        font-size: 15px !important;
+    }
+}
+
+/* "본문으로 건너뛰기" 링크: 평소에는 화면 밖에 두고 키보드 포커스를 받을 때만 보인다 */
+.skip-link {
+    position: absolute;
+    left: 8px;
+    top: -48px;
+    z-index: 1000;
+    padding: 8px 14px;
+    background: #4a90e2;
+    color: #fff !important;
+    border-radius: 3px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.skip-link:focus {
+    top: 8px;
+}
+
+#main-content:focus {
+    outline: none;
+}
+
+/* ========================================
+   글 작성/수정: 마크다운 미리보기 탭, 입력창 높이, 본문 이미지 삽입 버튼
+   ======================================== */
+.md-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 6px 0 0;
+}
+
+.md-toolbar .md-tab {
+    width: auto !important;
+    margin: 0 !important;
+    padding: 4px 12px !important;
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+    color: var(--pico-contrast) !important;
+    background: var(--pico-card-background-color) !important;
+    border: 1px solid var(--pico-muted-border-color) !important;
+    border-radius: 3px 3px 0 0 !important;
+    cursor: pointer;
+}
+
+.md-toolbar .md-tab.active {
+    color: #fff !important;
+    background: #4a90e2 !important;
+    border-color: #4a90e2 !important;
+}
+
+.md-toolbar .md-hint {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--pico-muted-color);
+}
+
+.md-preview {
+    max-width: none;
+    min-height: 300px;
+    padding: 12px 15px;
+    overflow: auto;
+    background: var(--pico-card-background-color);
+    border: 1px solid var(--pico-muted-border-color);
+    border-radius: 3px;
+}
+
+.md-preview img {
+    max-width: 100%;
+    height: auto;
+}
+
+.insert-existing-file {
+    width: auto;
+    margin: 0 4px 0 0;
+    padding: 2px 8px;
+    font-size: 12px;
+}
+
+@media (min-width: 1024px) {
+    textarea[data-md-preview] {
+        min-height: 420px;
+        resize: vertical;
+    }
+
+    .md-preview {
+        min-height: 420px;
+    }
+}
+
+/* ========================================
+   홈 카테고리 카드의 긴 이름은 한 줄 말줄임 (title 로 전체 이름 확인)
+   ======================================== */
+.forum-category h3,
+.forum-category .category-link {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ========================================
+   게시글 제목/본문 제목 위계
+   style.css 의 전역 h1~h6 크기(!important, h2 가 30px)가 본문 안 제목에도 적용돼 글 제목과 구분되지 않았다.
+   ======================================== */
+.markdown-content h1 { font-size: 1.35rem !important; }
+.markdown-content h2 { font-size: 1.2rem !important; }
+.markdown-content h3 { font-size: 1.1rem !important; }
+.markdown-content h4,
+.markdown-content h5,
+.markdown-content h6 { font-size: 1rem !important; }
+
+@media (min-width: 1024px) {
+    h1.post-title {
+        font-size: 1.9rem !important;
+    }
 }

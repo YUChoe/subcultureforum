@@ -29,4 +29,55 @@ function jsString(value) {
         .replace(/\u2029/g, '\\u2029');
 }
 
-module.exports = { escapeHtml, jsAttr, jsString };
+// SQLite CURRENT_TIMESTAMP ? 'YYYY-MM-DD HH:MM:SS' (UTC, ??? ?? ??) ????.
+// new Date(???) ? ?? ?? ?? ???? ????? UTC ? ???? ????.
+const LIST_TIME_ZONE = process.env.TIMEZONE || 'Asia/Seoul';
+
+function parseDbDate(value) {
+    if (!value) return null;
+    const s = String(value);
+    const d = new Date(/(Z|[+-]\d{2}:?\d{2})$/.test(s) ? s : s.replace(' ', 'T') + 'Z');
+    return isNaN(d.getTime()) ? null : d;
+}
+
+function kstParts(date) {
+    const parts = {};
+    for (const p of new Intl.DateTimeFormat('en-GB', {
+        timeZone: LIST_TIME_ZONE, year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+    }).formatToParts(date)) {
+        parts[p.type] = p.value;
+    }
+    return parts;
+}
+
+// ??? ??: ???? HH:mm, ? ??? YY.MM.DD
+function formatListDate(value, now = new Date()) {
+    const d = parseDbDate(value);
+    if (!d) return '';
+    const a = kstParts(d);
+    const b = kstParts(now);
+    if (a.year === b.year && a.month === b.month && a.day === b.day) {
+        return a.hour + ':' + a.minute;
+    }
+    return a.year.slice(2) + '.' + a.month + '.' + a.day;
+}
+
+// title ??? ?? ??: YYYY-MM-DD HH:mm
+function formatFullDate(value) {
+    const d = parseDbDate(value);
+    if (!d) return '';
+    const a = kstParts(d);
+    return a.year + '-' + a.month + '-' + a.day + ' ' + a.hour + ':' + a.minute;
+}
+
+// 파일 크기 표시: 1KB 미만은 바이트, 이상은 KB/MB (Math.round(bytes / 1024) 로 하면 작은 파일이 0KB 로 보였다)
+function formatFileSize(bytes) {
+    const n = Number(bytes);
+    if (!isFinite(n) || n < 0) return '';
+    if (n < 1024) return n + 'B';
+    if (n < 1024 * 1024) return Math.round(n / 1024) + 'KB';
+    return (n / (1024 * 1024)).toFixed(1) + 'MB';
+}
+
+module.exports = { escapeHtml, jsAttr, jsString, formatListDate, formatFullDate, formatFileSize };

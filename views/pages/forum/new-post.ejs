@@ -1,7 +1,7 @@
 <%- include('../../layouts/main', {
     title: title,
     body: `
-        <main class="container">
+        <div class="container">
             <nav aria-label="breadcrumb">
                 <ol>
                     <li><a href="/">홈</a></li>
@@ -45,6 +45,7 @@
                             <textarea
                                 id="content"
                                 name="content"
+                                data-md-preview
                                 placeholder="게시글 내용을 입력하세요"
                                 rows="15"
                                 maxlength="50000"
@@ -78,7 +79,7 @@
                     </div>
                 </form>
             </article>
-        </main>
+        </div>
 
         <style>
         .alert {

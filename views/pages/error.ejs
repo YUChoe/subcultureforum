@@ -1,7 +1,7 @@
 <%- include('../layouts/main', {
     title: title,
     body: `
-        <main class="container">
+        <div class="container">
 <div class="error-page" x-data="{
     errorCode: ${jsAttr(String(error.status))},
     errorMessage: ${jsAttr(String(error.message))},
@@ -87,6 +87,6 @@
         </div>
     </article>
 </div>
-        </main>
+        </div>
     `
 }) %>

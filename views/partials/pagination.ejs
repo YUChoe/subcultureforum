@@ -2,7 +2,7 @@
 <% if (typeof pagination !== 'undefined' && pagination && pagination.totalPages > 1) { %>
     <nav class="pagination">
         <% if (pagination.currentPage > 1) { %>
-            <a href="<%= pagination.baseUrl %>?page=<%= pagination.currentPage - 1 %><%= pagination.queryString || '' %>">&laquo; 이전</a>
+            <a href="<%= pagination.baseUrl %>?page=<%= pagination.currentPage - 1 %><%= pagination.queryString || '' %>" rel="prev">&laquo; 이전</a>
         <% } %>
 
         <%
@@ -33,7 +33,7 @@
         <% } %>
 
         <% if (pagination.currentPage < pagination.totalPages) { %>
-            <a href="<%= pagination.baseUrl %>?page=<%= pagination.currentPage + 1 %><%= pagination.queryString || '' %>">다음 &raquo;</a>
+            <a href="<%= pagination.baseUrl %>?page=<%= pagination.currentPage + 1 %><%= pagination.queryString || '' %>" rel="next">다음 &raquo;</a>
         <% } %>
     </nav>
 <% } %>
