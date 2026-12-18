@@ -1,6 +1,10 @@
+<%- include('../layouts/main', {
+    title: title,
+    body: `
+        <main class="container">
 <div class="error-page" x-data="{
-    errorCode: <%= JSON.stringify(String(error.status)) %>,
-    errorMessage: <%= JSON.stringify(String(error.message)) %>,
+    errorCode: ${jsAttr(String(error.status))},
+    errorMessage: ${jsAttr(String(error.message))},
     getErrorEmoji() {
         switch(this.errorCode) {
             case '404': return '🔍';
@@ -36,12 +40,12 @@
         <div class="error-content">
             <p class="error-description" x-text="getErrorDescription()"></p>
 
-            <% if (error.message && error.message !== 'Not Found') { %>
+            ${error.message && error.message !== 'Not Found' ? `
                 <details class="error-details">
                     <summary>기술적 세부사항</summary>
-                    <p><%= error.message %></p>
+                    <p>${escapeHtml(error.message)}</p>
                 </details>
-            <% } %>
+            ` : ''}
         </div>
 
         <footer class="error-actions">
@@ -68,9 +72,9 @@
                 <li>관리자 권한이 필요한 기능일 수 있습니다</li>
                 <li>계정 상태를 확인해보세요</li>
             </ul>
-            <% if (!isLoggedIn) { %>
+            ${!isLoggedIn ? `
                 <a href="/auth/login" role="button" class="outline">로그인하기</a>
-            <% } %>
+            ` : ''}
         </div>
 
         <div class="error-help" x-show="errorCode === '500'">
@@ -83,3 +87,6 @@
         </div>
     </article>
 </div>
+        </main>
+    `
+}) %>
